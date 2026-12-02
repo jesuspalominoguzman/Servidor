@@ -1,0 +1,14 @@
+services:
+  web:
+    image: php:8.4-apache
+    container_name: dwes-ud04-incidencias
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
+    command: >
+      bash -c "mkdir -p /var/www/html/uploads &&
+               chown -R www-data:www-data /var/www/html/uploads &&
+               chmod -R 775 /var/www/html/uploads &&
+               apache2-foreground"
